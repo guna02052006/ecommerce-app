@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Admin Panel</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Admin Panel</h1>
+
+        <input type="text" id="productName" placeholder="Product Name">
+
+        <input type="number" id="productPrice" placeholder="Product Price">
+
+        <button onclick="addProduct()">
+
+            Add Product
+
+        </button>
+
+        <div id="adminProducts"></div>
+
+    </div>
+
+    <script>
+
+        function addProduct() {
+
+            const name = document.getElementById("productName").value;
+
+            const price = document.getElementById("productPrice").value;
+
+            const div = document.createElement("div");
+
+            div.className = "product";
+
+           div.innerHTML = `
+
+    <h2>${name}</h2>
+
+    <p>₹${price}</p>
+
+    <button onclick="editProduct(this)">
+
+        Edit
+
+    </button>
+
+    <button onclick="deleteProduct(this)">
+
+        Delete
+
+    </button>
+
+`;
+            document.getElementById("adminProducts").appendChild(div);
+
+           let products = JSON.parse(localStorage.getItem("products")) || [];
+
+products.push({
+
+    name: name,
+
+    price: price
+
+});
+
+localStorage.setItem("products", JSON.stringify(products));
+
+        }
+function deleteProduct(button) {
+
+    button.parentElement.remove();
+
+}
+
+function editProduct(button) {
+
+    const div = button.parentElement;
+
+    const newName = prompt("Enter New Product Name");
+
+    const newPrice = prompt("Enter New Price");
+
+    if(newName && newPrice) {
+
+        div.querySelector("h2").innerText = newName;
+
+        div.querySelector("p").innerText = "₹" + newPrice;
+
+    }
+
+}
+    </script>
+
+</body>
+
+</html>
